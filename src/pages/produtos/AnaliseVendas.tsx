@@ -40,7 +40,12 @@ export default function AnaliseVendas() {
                 series={[{ dataKey: 'vendas', name: 'Vendas', color: '#22C55E' }]}
                 formatAsCurrency
             />
-            <DataTable columns={columns} data={mockAnaliseVendasData.items as unknown as Record<string, unknown>[]} title="Análise por Produto" onExportPDF={handleExport} />
+            <DataTable<AnaliseItem>
+                columns={columns}
+                data={mockAnaliseVendasData.items as AnaliseItem[]}
+                title="Análise por Produto"
+                onExportPDF={handleExport}
+            />
         </ReportContainer>
     );
 }
