@@ -36,7 +36,7 @@ export default function LineChartComponent({
                     <YAxis tick={{ fontSize: 12, fill: '#94A3B8' }} axisLine={false} tickLine={false} tickFormatter={formatCompactNumber} />
                     <Tooltip
                         contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                        formatter={(value: number) => [formatter(value), '']}
+                        formatter={(value: number | undefined) => [formatter(value ?? 0), '']}
                     />
                     {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
                     {series.map((s) => (

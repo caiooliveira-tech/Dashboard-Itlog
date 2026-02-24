@@ -39,7 +39,7 @@ export default function BarChartComponent({
                         />
                         <Tooltip
                             contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                            formatter={(value: number) => [formatter(value), '']}
+                            formatter={(value: number | undefined) => [formatter(value ?? 0), '']}
                         />
                         <Bar dataKey={dataKey} radius={[0, 4, 4, 0]} maxBarSize={24}>
                             {data.map((_, index) => (
@@ -54,7 +54,7 @@ export default function BarChartComponent({
                         <YAxis tick={{ fontSize: 12, fill: '#94A3B8' }} axisLine={false} tickLine={false} tickFormatter={formatCompactNumber} />
                         <Tooltip
                             contentStyle={{ borderRadius: '8px', border: '1px solid #E2E8F0', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                            formatter={(value: number) => [formatter(value), '']}
+                            formatter={(value: number | undefined) => [formatter(value ?? 0), '']}
                         />
                         <Bar dataKey={dataKey} radius={[4, 4, 0, 0]} maxBarSize={40}>
                             {data.map((_, index) => (

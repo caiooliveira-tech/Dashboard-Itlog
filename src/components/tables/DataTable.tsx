@@ -6,8 +6,9 @@ import {
 import { ArrowUpDown, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Search, FileDown, FileSpreadsheet } from 'lucide-react';
 import { formatCurrency, formatNumber, formatDate, getStatusLabel, getStatusColor } from '@/utils/formatters';
 
-interface DataTableProps<T> {
-    columns: ColumnDef<T, unknown>[];
+interface DataTableProps<T extends Record<string, unknown>> {
+    /** Aceita qualquer array de colunas; internamente é tratado como ColumnDef<T, unknown>[] para a tabela. */
+    columns: ColumnDef<any, unknown>[];
     data: T[];
     isLoading?: boolean;
     onExportPDF?: () => void;
@@ -45,7 +46,7 @@ export function createColumns<T>(
                     return <span>{String(value ?? '')}</span>;
             }
         },
-    }));
+    })) as ColumnDef<T, unknown>[];
 }
 
 export default function DataTable<T extends Record<string, unknown>>({
@@ -56,7 +57,7 @@ export default function DataTable<T extends Record<string, unknown>>({
 
     const table = useReactTable({
         data,
-        columns,
+        columns: columns as ColumnDef<T, unknown>[],
         state: { sorting, globalFilter },
         onSortingChange: setSorting,
         onGlobalFilterChange: setGlobalFilter,
