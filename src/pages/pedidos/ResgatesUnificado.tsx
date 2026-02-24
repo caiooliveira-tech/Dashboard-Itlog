@@ -55,7 +55,12 @@ export default function ResgatesUnificado() {
                 <PieChartComponent title="Status dos Pedidos" data={mockResgatesData.statusPedidos} dataKey="value" nameKey="status" />
                 <BarChartComponent title="Top 10 Produtos Resgatados" data={mockResgatesData.topProdutosResgatados} xAxisKey="produto" dataKey="resgates" horizontal color="#F97316" />
             </div>
-            <DataTable columns={columns} data={mockResgatesData.items as unknown as Record<string, unknown>[]} title="Resgates" onExportPDF={handleExport} />
+            <DataTable<ResgateItem>
+                columns={columns}
+                data={mockResgatesData.items as ResgateItem[]}
+                title="Resgates"
+                onExportPDF={handleExport}
+            />
         </ReportContainer>
     );
 }

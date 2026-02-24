@@ -35,7 +35,12 @@ export default function Processamento() {
                     <KPICard key={kpi.label} data={kpi} index={i} />
                 ))}
             </div>
-            <DataTable columns={columns} data={mockProcessamentoData.items as unknown as Record<string, unknown>[]} title="Processamentos" onExportPDF={handleExport} />
+            <DataTable<ProcessamentoItem>
+                columns={columns}
+                data={mockProcessamentoData.items as ProcessamentoItem[]}
+                title="Processamentos"
+                onExportPDF={handleExport}
+            />
         </ReportContainer>
     );
 }

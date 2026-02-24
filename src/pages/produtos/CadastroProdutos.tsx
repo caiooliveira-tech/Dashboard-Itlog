@@ -69,7 +69,12 @@ export default function CadastroProdutos() {
                     <KPICard key={kpi.label} data={kpi} index={i} />
                 ))}
             </div>
-            <DataTable columns={columns} data={mockProdutosData.items as unknown as Record<string, unknown>[]} title="Produtos" onExportPDF={handleExport} />
+            <DataTable<ProdutoItem>
+                columns={columns}
+                data={mockProdutosData.items as ProdutoItem[]}
+                title="Produtos"
+                onExportPDF={handleExport}
+            />
         </ReportContainer>
     );
 }

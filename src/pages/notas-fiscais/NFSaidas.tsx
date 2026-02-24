@@ -35,7 +35,12 @@ export default function NFSaidas() {
                     <KPICard key={kpi.label} data={kpi} index={i} />
                 ))}
             </div>
-            <DataTable columns={columns} data={mockNFSaidasData.items as unknown as Record<string, unknown>[]} title="Notas de Saída" onExportPDF={handleExport} />
+            <DataTable<NFSaidaItem>
+                columns={columns}
+                data={mockNFSaidasData.items as NFSaidaItem[]}
+                title="Notas de Saída"
+                onExportPDF={handleExport}
+            />
         </ReportContainer>
     );
 }
