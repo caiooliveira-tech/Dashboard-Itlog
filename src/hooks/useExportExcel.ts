@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
-import { formatCurrency, formatNumber, formatDate } from '@/utils/formatters';
+import { formatCurrency, formatNumber, formatDate, formatDateTime } from '@/utils/formatters';
 
 type ColumnConfig = {
     accessorKey: string;
     header: string;
-    type?: 'text' | 'number' | 'currency' | 'date' | 'status';
+    type?: 'text' | 'number' | 'currency' | 'date' | 'datetime' | 'status';
 };
 
 function escapeCsvValue(value: unknown): string {
@@ -25,6 +25,8 @@ function formatCellValue(value: unknown, type?: string): string {
             return typeof value === 'number' ? formatNumber(value) : String(value);
         case 'date':
             return formatDate(value as string);
+        case 'datetime':
+            return formatDateTime(value as string);
         default:
             return String(value ?? '');
     }
