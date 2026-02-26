@@ -46,7 +46,7 @@ export default function KPICard({ data, index = 0, onClick }: KPICardProps) {
                 </span>
             </div>
             <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide truncate">
+                <p className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wide truncate" title={data.label}>
                     {data.label}
                 </p>
                 <p className="text-xl font-bold text-[var(--color-text-primary)] mt-0.5 truncate" title={formatValue(data.value, data.format)}>

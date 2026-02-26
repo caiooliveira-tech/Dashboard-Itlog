@@ -1,8 +1,5 @@
 import { useRef, useMemo } from 'react';
 import KPICard from '@/components/charts/KPICard';
-import BarChartComponent from '@/components/charts/BarChart';
-import LineChartComponent from '@/components/charts/LineChart';
-import PieChartComponent from '@/components/charts/PieChart';
 import DataTable, { createColumns } from '@/components/tables/DataTable';
 import ReportContainer from '@/components/reports/ReportContainer';
 import { mockResgatesData } from '@/mocks/data';
@@ -20,13 +17,6 @@ export default function ResgatesUnificado() {
     const handleExport = () => {
         exportToPDF(reportRef, { filename: 'resgates-unificado', title: 'Resgates Unificado', orientation: 'landscape' });
     };
-
-    const evolucaoFormatted = useMemo(() => {
-        return mockResgatesData.evolucaoDiaria.map((item) => ({
-            ...item,
-            dia: new Date(item.dia).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
-        }));
-    }, []);
 
     const columns = useMemo(() => createColumns<ResgateItem>([
         { accessorKey: 'id', header: 'ID' },
@@ -46,14 +36,6 @@ export default function ResgatesUnificado() {
                 {mockResgatesData.kpis.map((kpi, i) => (
                     <KPICard key={kpi.label} data={kpi} index={i} />
                 ))}
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <BarChartComponent title="Resgates por Canal" data={mockResgatesData.resgatesPorCanal} xAxisKey="canal" dataKey="resgates" colorful />
-                <LineChartComponent title="Evolução Diária" data={evolucaoFormatted} xAxisKey="dia" series={[{ dataKey: 'resgates', name: 'Resgates', color: '#8B5CF6' }]} />
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <PieChartComponent title="Status dos Pedidos" data={mockResgatesData.statusPedidos} dataKey="value" nameKey="status" />
-                <BarChartComponent title="Top 10 Produtos Resgatados" data={mockResgatesData.topProdutosResgatados} xAxisKey="produto" dataKey="resgates" horizontal color="#F97316" />
             </div>
             <DataTable<ResgateItem>
                 columns={columns}
