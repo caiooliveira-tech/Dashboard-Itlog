@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import KPICard from '@/components/charts/KPICard';
 import DataTable, { createColumns } from '@/components/tables/DataTable';
 import ReportContainer from '@/components/reports/ReportContainer';
-import { mockEstoqueData, mockHistoricoMovimentacoesData } from '@/mocks/data';
+import { mockEstoqueData } from '@/mocks/data';
 import { useExportPDF } from '@/hooks/useExportPDF';
 import { useExportExcel } from '@/hooks/useExportExcel';
 import { formatDateTime } from '@/utils/formatters';
@@ -42,41 +42,6 @@ function getValidadeRangeUltimos30Dias() {
     };
 }
 
-function getLastDayOfMonth(year: number, month: number): string {
-    const lastDay = new Date(year, month, 0);
-    return lastDay.toISOString().split('T')[0];
-}
-
-function buildEstoqueBalancoBymonth(year: number, month: number): EstoqueItem[] {
-    const lastDay = getLastDayOfMonth(year, month);
-    const endOfDay = `${lastDay}T23:59:59`;
-
-    const movimentosAteData = mockHistoricoMovimentacoesData.items
-        .filter((m) => m.data <= endOfDay)
-        .sort((a, b) => b.data.localeCompare(a.data));
-
-    const saldoPorSku = new Map<string, number>();
-    const nomePorSku = new Map<string, string>();
-    for (const m of movimentosAteData) {
-        if (!saldoPorSku.has(m.sku)) {
-            saldoPorSku.set(m.sku, m.saldoAtual);
-            nomePorSku.set(m.sku, m.nomeProduto);
-        }
-    }
-
-    return mockEstoqueData.items
-        .filter((item) => item.dataInclusao <= lastDay && saldoPorSku.has(item.sku))
-        .map((item) => {
-            const quantidade = saldoPorSku.get(item.sku) ?? 0;
-            const valorTotal = quantidade * item.valorUnitario;
-            return {
-                ...item,
-                quantidade,
-                valorTotal,
-            };
-        });
-}
-
 export default function ListarEstoque() {
     const reportRef = useRef<HTMLDivElement>(null);
     const tableRef = useRef<HTMLDivElement>(null);
@@ -86,7 +51,6 @@ export default function ListarEstoque() {
     const [dateValidadeFrom, setDateValidadeFrom] = useState('');
     const [dateValidadeTo, setDateValidadeTo] = useState('');
     const [tipoFilter, setTipoFilter] = useState('');
-    const [balancoMes, setBalancoMes] = useState('');
 
     const { exportToPDF } = useExportPDF();
     const { exportToExcel } = useExportExcel();
@@ -103,7 +67,6 @@ export default function ListarEstoque() {
         setDateValidadeFrom('');
         setDateValidadeTo('');
         setTipoFilter('');
-        setBalancoMes('');
         setSearchParams({});
     };
 
@@ -141,14 +104,7 @@ export default function ListarEstoque() {
     const columns = useMemo(() => createColumns<EstoqueItem>(columnsConfig), [columnsConfig]);
 
     const filteredItems = useMemo(() => {
-        let items: EstoqueItem[];
-
-        if (balancoMes) {
-            const [year, month] = balancoMes.split('-').map(Number);
-            items = buildEstoqueBalancoBymonth(year, month);
-        } else {
-            items = [...mockEstoqueData.items];
-        }
+        let items: EstoqueItem[] = [...mockEstoqueData.items];
 
         if (dateValidadeFrom) {
             items = items.filter((i) => i.dataValidade >= dateValidadeFrom);
@@ -160,20 +116,15 @@ export default function ListarEstoque() {
             items = items.filter((i) => i.tipo === tipoFilter);
         }
         return items;
-    }, [balancoMes, dateValidadeFrom, dateValidadeTo, tipoFilter]);
+    }, [dateValidadeFrom, dateValidadeTo, tipoFilter]);
 
     const handleExportExcel = () => {
-        const suffix = balancoMes ? `-balanco-${balancoMes}` : '';
         exportToExcel(
             filteredItems as unknown as Record<string, unknown>[],
             columnsConfig,
-            `listar-estoque${suffix}`
+            'listar-estoque'
         );
     };
-
-    const balancoLabel = balancoMes
-        ? new Date(balancoMes + '-01').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
-        : null;
 
     return (
         <ReportContainer ref={reportRef} title="Listar Estoque" subtitle="Posição completa do estoque">
@@ -242,21 +193,6 @@ export default function ListarEstoque() {
                             ))}
                         </select>
                     </div>
-                    <div>
-                        <label className="block text-xs font-medium text-[var(--color-text-secondary)] mb-1">Balanço do mês</label>
-                        <input
-                            type="month"
-                            value={balancoMes}
-                            onChange={(e) => setBalancoMes(e.target.value)}
-                            className="px-3 py-2 border border-[var(--color-border)] rounded-lg text-sm"
-                            title="Posição do estoque no último dia do mês selecionado"
-                        />
-                        {balancoMes && (
-                            <span className="ml-2 text-xs text-[var(--color-text-secondary)]">
-                                Posição em {new Date(balancoMes + '-01').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
-                            </span>
-                        )}
-                    </div>
                 </div>
                 <p className="mt-3 text-xs text-[var(--color-text-secondary)]">
                     {filteredItems.length} itens
@@ -268,7 +204,7 @@ export default function ListarEstoque() {
                 <DataTable
                     columns={columns}
                     data={filteredItems as unknown as Record<string, unknown>[]}
-                    title={balancoLabel ? `Itens em Estoque — Balanço ${balancoLabel}` : 'Itens em Estoque'}
+                    title="Itens em Estoque"
                     onExportPDF={handleExport}
                     onExportExcel={handleExportExcel}
                 />

@@ -4,7 +4,7 @@ import {
     getPaginationRowModel, flexRender, type ColumnDef, type SortingState,
 } from '@tanstack/react-table';
 import { ArrowUpDown, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Search, FileDown, FileSpreadsheet } from 'lucide-react';
-import { formatCurrency, formatNumber, formatDate, getStatusLabel, getStatusColor } from '@/utils/formatters';
+import { formatCurrency, formatNumber, formatDate, formatDateTime, getStatusLabel, getStatusColor } from '@/utils/formatters';
 
 interface DataTableProps<T extends Record<string, unknown>> {
     /** Aceita qualquer array de colunas; internamente é tratado como ColumnDef<T, unknown>[] para a tabela. */
@@ -20,7 +20,7 @@ export function createColumns<T>(
     configs: Array<{
         accessorKey: string;
         header: string;
-        type?: 'text' | 'number' | 'currency' | 'date' | 'status';
+        type?: 'text' | 'number' | 'currency' | 'date' | 'datetime' | 'status';
         width?: number;
     }>
 ): ColumnDef<T, unknown>[] {
@@ -37,6 +37,8 @@ export function createColumns<T>(
                     return <span className="font-medium">{formatNumber(value as number)}</span>;
                 case 'date':
                     return <span>{formatDate(value as string)}</span>;
+                case 'datetime':
+                    return <span>{formatDateTime(value as string)}</span>;
                 case 'status': {
                     const status = value as string;
                     const color = getStatusColor(status);

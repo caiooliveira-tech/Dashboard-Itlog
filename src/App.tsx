@@ -6,6 +6,7 @@ import MainLayout from '@/components/layout/MainLayout';
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const ListarEstoque = lazy(() => import('@/pages/estoque/ListarEstoque'));
 const HistoricoMovimentacoes = lazy(() => import('@/pages/estoque/HistoricoMovimentacoes'));
+const BalancoMes = lazy(() => import('@/pages/estoque/BalancoMes'));
 const FaturamentoUnificado = lazy(() => import('@/pages/faturamento/FaturamentoUnificado'));
 const NFEntradas = lazy(() => import('@/pages/notas-fiscais/NFEntradas'));
 const NFSaidas = lazy(() => import('@/pages/notas-fiscais/NFSaidas'));
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/estoque/listar" element={<ListarEstoque />} />
             <Route path="/estoque/historico" element={<HistoricoMovimentacoes />} />
+            <Route path="/estoque/balanco" element={<BalancoMes />} />
             <Route path="/faturamento/unificado" element={<FaturamentoUnificado />} />
             <Route path="/notas-fiscais/entradas" element={<NFEntradas />} />
             <Route path="/notas-fiscais/saidas" element={<NFSaidas />} />

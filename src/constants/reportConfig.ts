@@ -8,6 +8,7 @@ export const MODULES: ModuleConfig[] = [
         path: '/estoque',
         children: [
             { id: 'listar-estoque', label: 'Listar Estoque', path: '/estoque/listar', icon: 'Boxes' },
+            { id: 'balanco-mes', label: 'Balanço do Mês', path: '/estoque/balanco', icon: 'Calendar' },
             { id: 'historico-movimentacoes', label: 'Histórico de Movimentações', path: '/estoque/historico', icon: 'History' },
         ],
     },

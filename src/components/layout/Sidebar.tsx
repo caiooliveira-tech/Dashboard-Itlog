@@ -6,13 +6,13 @@ import {
     LayoutDashboard, Package, DollarSign, FileText, ShoppingCart,
     Tag, Settings, ChevronDown, ChevronRight, PanelLeftClose, PanelLeft,
     Boxes, Receipt, ArrowDownLeft, ArrowUpRight, Gift, RefreshCw,
-    ClipboardList, TrendingUp, Megaphone, Store, Layers, X, History,
+    ClipboardList, TrendingUp, Megaphone, Store, Layers, X, History, Calendar,
 } from 'lucide-react';
 
 const iconMap: Record<string, React.FC<{ size?: number; className?: string }>> = {
     LayoutDashboard, Package, DollarSign, FileText, ShoppingCart,
     Tag, Settings, Boxes, Receipt, ArrowDownLeft, ArrowUpRight,
-    Gift, RefreshCw, ClipboardList, TrendingUp, Megaphone, Store, Layers, History,
+    Gift, RefreshCw, ClipboardList, TrendingUp, Megaphone, Store, Layers, History, Calendar,
 };
 
 function getIcon(name: string, size = 18) {
